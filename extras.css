@@ -1,0 +1,122 @@
+/* ─── Additions for multi-model orchestration UI ─── */
+
+/* Per-model disclosure */
+.per-model {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.per-model summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+.per-model summary:hover { background: var(--bg-2); color: var(--ink); }
+.per-model summary::-webkit-details-marker { display: none; }
+.per-model summary .caret {
+  font-family: var(--mono); font-size: 11px;
+  transition: transform 0.2s;
+}
+.per-model[open] summary .caret { transform: rotate(90deg); }
+
+.per-model-body { padding: 4px 0 8px; }
+.pm-row {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line-2);
+  align-items: center;
+}
+.pm-row .pm-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  font-weight: 500;
+}
+.pm-row .pm-name .role {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+  margin-top: 2px;
+  font-weight: 400;
+}
+.pm-row .pm-scores {
+  display: flex; gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.pm-row .pm-scores em {
+  font-style: normal;
+  color: var(--mute);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  margin-right: 4px;
+}
+.pm-row .pm-overall {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  min-width: 50px;
+  text-align: center;
+}
+.pm-row[data-tone="good"] .pm-overall { color: var(--good); border-color: var(--good); }
+.pm-row[data-tone="warn"] .pm-overall { color: var(--warn); border-color: var(--warn); }
+.pm-row[data-tone="fail"] .pm-overall { color: var(--fail); border-color: var(--fail); }
+.pm-row[data-error="true"] .pm-overall { color: var(--fail); border-color: var(--fail); }
+.pm-row .pm-err {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--fail);
+  letter-spacing: 0.04em;
+}
+
+/* Orchestrator role on the model strip */
+.model-chip[data-role="orchestrator"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.model-chip[data-role="orchestrator"] .pill {
+  background: var(--accent);
+}
+
+/* Config-missing banner */
+.config-banner {
+  margin: 12px 28px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.config-banner code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: rgba(0,0,0,0.08);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: inherit;
+}
